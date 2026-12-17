@@ -17,9 +17,9 @@
 
 ## Summary
 
-An embedded Linux specialist bringing embedded platforms to life — reliably and securely.
+Embedded Linux specialist bringing embedded platforms to life, reliably and securely.
 
-30+ years spanning Nokia handsets, Infineon baseband platforms, and medical simulation devices. He owns the full stack from silicon to screen: Yocto build systems, kernel bring-up, real-time C++ services, Qt/QML interfaces, CI/CD pipelines, secure OTA deployment, and security hardening (secure boot, RED, FIPS 140). Builds his own tools — from AI-powered crash analyzers to HSM-backed certificate portals. AI is deeply integrated into his engineering workflow.
+30+ years spanning Nokia handsets, Infineon baseband platforms, and medical simulation devices. I own the full stack from silicon to screen: Yocto build systems, kernel bring-up, real-time C++ services, Qt/QML interfaces, CI/CD pipelines, secure OTA deployment, and security hardening (secure boot, RED, FIPS 140). I build my own tools, from AI-powered crash analyzers to HSM-backed certificate portals, and AI is deeply integrated into my engineering workflow.
 
 Ready to help design and architect the next embedded system, where security is the foundation.
 
@@ -36,45 +36,52 @@ C · C++ (C++23) · Embedded Linux · Yocto · Linux kernel · Qt/QML (Qt 3–6)
 ## Languages
 
 **Danish:** Native speaker (written and spoken)  
-**English:** Fluent — second language used throughout career, full professional proficiency  
-**Norwegian:** Fluent understanding (spoken and written), conversational speaking — 25 years' exposure, Norwegian spouse  
-**Swedish:** Strong understanding (spoken and written), near-conversational speaking — 30 years' exposure, neighbouring country  
-**German:** Good understanding (spoken and written), speaking somewhat rusty — 10 years during education  
+**English:** Fluent, second language used throughout career, full professional proficiency  
+**Norwegian:** Fluent understanding (spoken and written), conversational speaking, 25 years' exposure, Norwegian spouse  
+**Swedish:** Strong understanding (spoken and written), near-conversational speaking, 30 years' exposure, neighbouring country  
+**German:** Good understanding (spoken and written), speaking somewhat rusty, 10 years during education  
 
 ---
 
 ## Experience
 
+### Ambu A/S
+*Senior Embedded Software Engineer Consulting (via Prevas)*  
+June 2026 – September 2026 (4 months)
+
+- Freelance embedded Linux consultant for medical device platforms.
+- Maintained the Yocto/OpenEmbedded build platform and BSP integration for embedded devices: layer and dependency updates, security patching, and build reliability.
+- Added AI-assisted vulnerability triage to the Dependency-Track SBOM/CVE workflow.
+- Automated hardware-in-the-loop testing.
+- Development with AI-assisted engineering tools.
+- Worked in a Scrum team: sprint planning, daily stand-ups, reviews and retrospectives.
+
+**Skills:** Yocto · Embedded Linux · Intel Embedded x86-64 · Qt 6 · C++23 · Boost · Python · pytest · Hardware testing · Bash · GitLab · Dependency-Track · SBOM · CVE management · Scrum · Agile
+
 ### Laerdal Medical
-*Senior Software Engineer Consulting*  
+*Senior Software Engineer Consulting (via Oscilloscope until June 2019)*  
 October 2010 – February 2026 (15 years 5 months)
 
 - Senior Embedded Software Engineer / Build System Architect for SimPad devices / simulators and SimMan3G product lines.
-- Lead maintainer of Yocto/OpenEmbedded build platform delivering production Linux across ARM32, ARM64, x86-32, and x86-64. Evolved through six major Yocto releases (Rocko to Scarthgap). Migrated from Ubuntu to custom distribution with RAUC A/B OTA updates and Azure Key Vault HSM signing.
+- Lead maintainer of the Yocto/OpenEmbedded build platform for ARM32, ARM64, x86-32 and x86-64 through six Yocto releases (Rocko to Scarthgap). Migrated from Ubuntu to a custom distribution with RAUC A/B OTA updates.
 - Architected multi-platform CI/CD pipelines with GitHub Actions, SBOM generation, and automated CVE tracking for medical device compliance.
-- Linux kernel configuration, debugging, patching, and Device Tree customization across i.MX6, i.MX8M Plus, and Intel x86 — board bring-up, peripheral enablement, pin muxing, clock trees, and driver troubleshooting.
-- Developed real-time simulation engine controlling medical manikins (SimMom, SimBaby, MammaAnne, SimMan ALS) via CAN bus or IOC controller and physiological modelling. C++ (up to C++23) with Boost.
-- Designed and developed SimPad touch-screen UI using Qt 4–5 with QML for embedded interfaces.
+- Linux kernel configuration, debugging, patching, and Device Tree customization across i.MX6, i.MX8M Plus, and Intel x86: board bring-up, peripheral enablement, pin muxing, clock trees, and driver troubleshooting.
+- Developed the real-time simulation engine (C++23, Boost) with physiological modelling, controlling manikins (SimMom, SimBaby, MammaAnne, SimMan ALS) via CAN bus or IOC controller.
+- Designed and developed the SimPad touch-screen UI in Qt 4–5 and QML.
 - Proficient in C#, used for LLEAP development.
 - WiFi connectivity and ALSA audio pipelines for clinical simulation. Bluetooth expert with patches contributed to BlueZ and Qt Bluetooth stacks.
-- Applied EU Radio Equipment Directive (RED) compliance — hardened Linux kernel configuration, implemented secure boot, and built a CVE checker tool that analyzed whether kernel config options introduced known vulnerabilities or whether existing patches already addressed them.
+- EU Radio Equipment Directive (RED) compliance: hardened kernel configuration, secure boot, and a CVE checker flagging kernel config options with known vulnerabilities or existing fixes.
 - Created SimServer Imager (Qt6/C++/QML, based on Raspberry Pi Imager) for managed WIC/VSI/SPU deployment and CDN distribution.
-- Built VEX Kernel Checker — AI-assisted Kernel CVE analysis integrated with Dependency-Track.
-- Built SSH Certificate Portal (FastAPI/Python) — self-service time-limited SSH certificates with Azure AD OIDC, HSM-protected CA signing (RSA/ED25519/ECDSA), deployed on Azure App Service.
-- Designed Azure Key Vault HSM signing workflow for RAUC bundles and secure boot — non-exportable keys, automated renewal via Azure Automation, multi-environment CI integration.
-- Built Jira Analyse Companion — AI-powered diagnostic platform using Claude/Gemini/OpenAI for crash analysis across SimPad, LinkBox, and CAN firmware. Jira automation, source context integration. Delivered as CLI, VS Code extension, and Tauri desktop app.
+- Built VEX Kernel Checker, AI-assisted Kernel CVE analysis integrated with Dependency-Track.
+- Built SSH Certificate Portal (FastAPI): self-service, time-limited SSH certificates via Azure AD OIDC and HSM-protected CA signing, on Azure App Service.
+- Designed Azure Key Vault HSM signing for RAUC bundles and secure boot: non-exportable keys, automated renewal, multi-environment CI.
+- Built Jira Analyse Companion: AI-powered crash analysis (Claude/Gemini/OpenAI) for SimPad, LinkBox and CAN firmware with Jira automation, as CLI, VS Code extension and Tauri app.
 
-**Skills:** C++ · C++23 · Boost · C# · Rust · Python · Bash · JavaScript · TypeScript · Yocto · Linux kernel · Device Tree (DTB) · ARM (i.MX6/i.MX8) · x86 · Qt 4 · Qt 5 · Qt 6 · QML · FastAPI · RAUC · Azure · GitHub Actions · CAN bus · ALSA · WiFi · Bluetooth · BlueZ · Tauri · Secure boot · RED · Security · GDPR · FIPS 140 · NIST SP 800-171 · Unit testing · TDD · OOD · System architecture · Software architecture · WCF · XAML · MAUI
-
-### Oscilloscope
-*Senior Software Engineer Consulting*  
-October 2010 – June 2019 (8 years 9 months)
-
-- Freelance
+**Skills:** C++23 · Boost · C# · Rust · Python · Bash · JavaScript · TypeScript · Yocto · Linux kernel · Device Tree · ARM (i.MX6/i.MX8) · x86 · Qt 4–6 · QML · FastAPI · RAUC · Azure · GitHub Actions · CAN bus · ALSA · WiFi · Bluetooth · BlueZ · Tauri · Secure boot · RED · GDPR · FIPS 140 · NIST SP 800-171 · TDD · OOD · System/software architecture · WCF · XAML · MAUI
 
 ### Nokia
 *Software Engineering Specialist*  
-April 2010 – October 2010 (7 months)
+March 2010 – October 2010 (8 months)
 
 - I excelled in identifying and resolving complex firmware issues at Nokia, significantly enhancing product performance.
 - Specialized in debugging intricate hardware/software interaction bugs on mobile platforms.
@@ -94,7 +101,7 @@ September 2008 – February 2010 (1 year 6 months)
 **Skills:** C · C++ · S40 platform · Firmware debugging · Visual Studio plugin · BSD · Linux · Unix · Bash
 
 ### Infineon
-*Software Expert*  
+*Software Expert (via Thorsø Data)*  
 October 2007 – September 2008 (1 year)
 
 - Developed the Nokia 2110 low-cost phone platform during an expat assignment in Copenhagen.
@@ -102,12 +109,6 @@ October 2007 – September 2008 (1 year)
 - Delivered high-quality software under tight deadlines, focusing on minimizing resource usage.
 
 **Skills:** C · Embedded software · Memory optimization · Linux · Unix · BSD · Expat · Mentoring
-
-### Thorsø Data
-*Software Expert*  
-October 2007 – September 2008 (1 year)
-
-- In house Senior Contract Software Engineer
 
 ### Tang-Data A/S
 *Senior Software Engineer*  
@@ -120,7 +121,7 @@ March 2007 – October 2007 (8 months)
 **Skills:** C++ · Qt 3 · Qt 4 · Linux · CRM · OOD · Teaching end users
 
 ### Nokia
-*Senior Software Engineer*  
+*Senior Software Engineer (via EC-Soft Danmark until December 2001)*  
 September 2000 – February 2007 (6 years 6 months)
 
 - Enhanced the software development lifecycle at Nokia through innovative UI development.
@@ -130,28 +131,16 @@ September 2000 – February 2007 (6 years 6 months)
 
 **Skills:** C · C++ · Visual Studio · wxWidgets · Qt 3 · Unix · BSD · Simulation · UI development · SQLite · TDD · OOD · WCF · XAML
 
-### EC-Soft Danmark A/S
-*Senior System Software Engineer*  
-October 2000 – December 2001 (1 year 3 months)
-
-- Consultant work for Nokia Denmark A/S developing S30 phones
-
 ### Telenor
-*Contract Software Engineer*  
+*Contract Software Engineer (via EC-Soft Norge)*  
 March 2000 – August 2000 (6 months)
 
 - Developed a web service enabling mobile access to Outlook email and calendar via WAP, one of the earliest mobile web integrations.
 
 **Skills:** Microsoft Visual Basic# (.NET) · REST API · Web Server · WAP
 
-### EC-Soft Norge AS
-*Senior Software Engineer*  
-March 2000 – September 2000 (7 months)
-
-- In house Software Consultant
-
 ### Nokia
-*Contract Software Engineer*  
+*Contract Software Engineer (via EC-Soft Danmark)*  
 May 1999 – February 2000 (10 months)
 
 - Developed user interfaces for Nokia's iconic handset models, including the 3210 and 3310.
@@ -160,12 +149,6 @@ May 1999 – February 2000 (10 months)
 - Improved memory management on the S30 platform, optimizing resource usage on constrained hardware.
 
 **Skills:** C · Unix · BSD · 2G protocols · SMS expert · T9 · UI development · S30 platform · Memory optimization
-
-### EC-Soft Danmark A/S
-*Software Consultant*  
-May 1999 – February 2000 (10 months)
-
-- In house software consultant
 
 ### Vizion Factory ApS
 *Software Engineer*  
@@ -204,23 +187,26 @@ February 1992 – October 1992 (9 months)
 
 ### Opdal Enterprise
 *Owner*  
-September 2008 – Present (17 years 7 months)
+September 2008 – Present (18 years 2 months)
 
 - Køge Municipality
 
 ### Home development
 *Developer*  
-April 1983 – Present (43 years)
+April 1983 – Present (43 years 7 months)
 
-- Developed Game for C-64, demos for C-64 and Amiga and a task / thread / resource manager for Amiga OS.
-- Developed music editor software C-64, Amiga and PC Dos.
-- Currently developing Android application for learning purpose and application with Rust and Svelte
+- Developed a game for C-64, demos for C-64 and Amiga, and a task / thread / resource manager for Amiga OS.
+- Developed music editor software for C-64, Amiga and PC DOS.
+- Built an AI-powered stock analyzer.
+- Built an AI-assisted log analyzer for faster root-cause analysis.
+- Built this CV generator: one JSON source rendered to Word, PDF and Markdown with Python, python-docx and LibreOffice (github.com/paletteguy/paletteguy).
+- Currently developing an Android application for learning purposes, and applications with Rust and Svelte.
 
-**Skills:** C-64 · Amiga · Assembler 6502/68000 · C++ · C# · Python · Rust · Svelte · Android · GitHub · Azure · AWS · Web API · OOD
+**Skills:** C-64 · Amiga · Assembler 6502/68000 · C++ · C# · Python · Rust · Svelte · Android · AI/LLM integration · GitHub · Azure · AWS · Web API · OOD
 
 ### Hjemmeværnet
 *Volunteer*  
-April 2002 – Present (24 years)
+April 2002 – Present (24 years 7 months)
 
 - Danish Home Guard, Hjemmeværnet, Køge, Zealand
 - Trained in basic military skills and regularly participate in exercises and operations to support national defense and civil authorities.
@@ -251,7 +237,7 @@ August 1988 – June 1990
 
 ### EFG Handel og Kontor
 *Basic business school*  
-August 1987 – Juni 1988
+August 1987 – June 1988
 
 ### Krogaardskolen
 *High school diploma*  

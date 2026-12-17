@@ -54,3 +54,7 @@ Experience entries use `"start"` and `"end"` fields (e.g. `"October 2010"`, `"Pr
 ## Content Notes
 - Github repos section comes before Education
 - `"page_break_after"` in experience entries controls docx pagination (ignored by markdown)
+- Entries with >6 bullets automatically start a new page (except the first); `"page_break_before": true/false` on an entry overrides this
+- Experience entries never split across pages (every bullet has keep_with_next)
+- Consulting agencies go in the optional `"via"` key, with optional `"via_end"` when the agency ended before the job did (rendered as "Title (via Agency until June 2019)"), not as separate entries
+- Top-level `"languages_page_break_before": true` starts the Languages section on a new page

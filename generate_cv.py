@@ -51,6 +51,17 @@ def format_period(start_str, end_str):
 # DOCX GENERATION
 # ============================================================
 
+def format_title(exp):
+    """Job title, with the consulting agency appended when "via" is set
+    and the agency's end date when "via_end" is set."""
+    if not exp.get('via'):
+        return exp['title']
+    via = exp['via']
+    if exp.get('via_end'):
+        via += f" until {exp['via_end']}"
+    return f"{exp['title']} (via {via})"
+
+
 def generate_docx(data, photo_path):
     doc = Document()
 
@@ -101,7 +112,7 @@ def generate_docx(data, photo_path):
         return h
 
     def add_experience(company, title, period, description_lines, skills=None,
-                       page_break_before=False):
+                       page_break_before=False, spacer=True):
         # Header: company + title + period stay with first bullet
         p = doc.add_paragraph()
         if page_break_before:
@@ -126,25 +137,31 @@ def generate_docx(data, photo_path):
         p3.space_after = Pt(4)
         p3.paragraph_format.keep_with_next = True
 
+        # Every bullet keeps with the next paragraph so an entry never
+        # splits across pages
         last_bullet = None
         for line in description_lines:
             if isinstance(line, dict):
                 p4 = doc.add_paragraph(line['text'], style='List Bullet')
                 p4.paragraph_format.space_after = Pt(0)
+                p4.paragraph_format.keep_with_next = True
                 last_bullet = p4
                 for sub in line.get('sub', []):
                     p5 = doc.add_paragraph(sub, style='List Bullet 2')
                     p5.paragraph_format.space_after = Pt(0)
+                    p5.paragraph_format.keep_with_next = True
                     last_bullet = p5
             else:
                 p4 = doc.add_paragraph(line, style='List Bullet')
                 p4.paragraph_format.space_after = Pt(2)
+                p4.paragraph_format.keep_with_next = True
                 last_bullet = p4
 
+        # Without a skills line the entry ends at the last bullet
+        if not skills and last_bullet:
+            last_bullet.paragraph_format.keep_with_next = False
+
         if skills:
-            # Keep last bullet attached to skills line
-            if last_bullet:
-                last_bullet.paragraph_format.keep_with_next = True
             p5 = doc.add_paragraph()
             p5.paragraph_format.space_before = Pt(2)
             p5.paragraph_format.space_after = Pt(0)
@@ -156,8 +173,10 @@ def generate_docx(data, photo_path):
             run_skills.font.size = PERIOD_SIZE
             run_skills.font.color.rgb = GRAY
 
-        # Small spacer
-        doc.add_paragraph().paragraph_format.space_before = Pt(4)
+        # Small spacer (skipped after the last entry, where a page break follows
+        # and a spacer that spills over would leave a blank page)
+        if spacer:
+            doc.add_paragraph().paragraph_format.space_before = Pt(4)
 
     # -- Header: name --
     h = doc.add_heading(data['name'], level=0)
@@ -307,7 +326,8 @@ def generate_docx(data, photo_path):
     doc.add_paragraph(data['skills'])
 
     # -- Languages --
-    add_heading_styled('Languages', level=1)
+    h = add_heading_styled('Languages', level=1)
+    h.paragraph_format.page_break_before = data.get('languages_page_break_before', False)
     for lang, desc in data['languages']:
         p = doc.add_paragraph()
         p.paragraph_format.space_after = Pt(2)
@@ -327,10 +347,13 @@ def generate_docx(data, photo_path):
         bullet_count = sum(1 + len(b.get('sub', [])) if isinstance(b, dict) else 1
                           for b in exp['bullets'])
         large_entry = bullet_count > 6
-        start_new_page = prev_break or (large_entry and i > 0)
+        # Explicit "page_break_before" in the data overrides the automatic choice
+        start_new_page = exp.get('page_break_before',
+                                 prev_break or (large_entry and i > 0))
         period = format_period(exp['start'], exp['end'])
-        add_experience(exp['company'], exp['title'], period, exp['bullets'],
-                       exp.get('skills'), page_break_before=start_new_page)
+        add_experience(exp['company'], format_title(exp), period, exp['bullets'],
+                       exp.get('skills'), page_break_before=start_new_page,
+                       spacer=i < len(experience) - 1)
 
     # -- Github Repositories --
     h = add_heading_styled('Github repositories', level=1)
@@ -384,7 +407,7 @@ def generate_md(data):
         if exp.get('skills'):
             skills_line = f'\n\n**Skills:** {" · ".join(exp["skills"])}'
         experience_entries.append(
-            f'### {exp["company"]}\n*{exp["title"]}*  \n{format_period(exp["start"], exp["end"])}\n\n{bullets}{skills_line}'
+            f'### {exp["company"]}\n*{format_title(exp)}*  \n{format_period(exp["start"], exp["end"])}\n\n{bullets}{skills_line}'
         )
     experience = '## Experience\n\n' + '\n\n'.join(experience_entries)
 
